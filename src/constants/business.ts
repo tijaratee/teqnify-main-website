@@ -2,6 +2,8 @@ import { Code2, Layers3, Users, BrainCircuit, GraduationCap } from 'lucide-react
 import type { LucideIcon } from 'lucide-react';
 export interface Service { slug:string; number:string; title:string; short:string; description:string; icon:LucideIcon; tags:string[]; offerings:string[]; }
 export const PORTAL_URL = 'https://app.teqnify.tech';
+/** Public careers board on the app (local dev target; swap for the production URL to deploy). */
+export const CAREERS_URL = 'http://localhost:8000/company/careers';
 export const WHATSAPP_URL = 'https://wa.me/97334112857';
 export const SERVICES:Service[] = [
  {slug:'software-it',number:'01',title:'Software & IT Solutions',short:'Build beyond the ordinary.',description:'Purpose-built software that turns your most ambitious business ideas into secure, scalable digital experiences.',icon:Code2,tags:['Custom software','Web & mobile','Enterprise systems'],offerings:['Custom software and enterprise application development','Responsive websites and web applications','Mobile solutions with React Native and Flutter','Database architecture, integrations and migration','Security reviews, quality assurance and software testing','Cloud deployment, maintenance and ongoing support']},

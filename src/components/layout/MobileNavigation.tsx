@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
-import { SERVICES, PORTAL_URL } from '@/constants/business';
+import { ArrowUpRight, Briefcase } from 'lucide-react';
+import { SERVICES, PORTAL_URL, CAREERS_URL } from '@/constants/business';
 import { useLanguage } from '@/hooks/useLanguage';
 interface Props { onClose: () => void }
 
@@ -19,6 +19,9 @@ export default function MobileNavigation({ onClose }: Props) {
     </div>
     <a className="portal-button mt-3" href={PORTAL_URL} target="_blank" rel="noopener noreferrer" onClick={onClose}>
       {t('Access Portal')}<ArrowUpRight size={16} className="directional-icon" />
+    </a>
+    <a className="portal-button mt-2" href={CAREERS_URL} target="_blank" rel="noopener noreferrer" onClick={onClose}>
+      <Briefcase size={16} aria-hidden="true" />{t('Careers')}<ArrowUpRight size={16} className="directional-icon" />
     </a>
   </nav>;
 }

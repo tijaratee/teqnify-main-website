@@ -18,6 +18,13 @@
  body { @apply bg-background text-foreground; margin: 0; font-family: var(--font-body), sans-serif; font-size: 16px; line-height: 1.6; }
  h1,h2,h3,h4 { font-family: var(--font-body), sans-serif; text-wrap: balance; }
  ::selection { background: hsl(var(--primary) / .4); }
+ /* Themed scrollbars (Chrome/Safari + Firefox), matching the Teqnify palette */
+ * { scrollbar-width: thin; scrollbar-color: hsl(var(--primary) / .55) hsl(var(--muted) / .4); }
+ *::-webkit-scrollbar { width: 10px; height: 10px; }
+ *::-webkit-scrollbar-track { background: hsl(var(--muted) / .35); border-radius: 999px; }
+ *::-webkit-scrollbar-thumb { background-color: hsl(var(--primary) / .5); border-radius: 999px; border: 2px solid transparent; background-clip: padding-box; }
+ *::-webkit-scrollbar-thumb:hover { background-color: hsl(var(--primary) / .78); }
+ *::-webkit-scrollbar-corner { background: transparent; }
  a,button,input,textarea,select { -webkit-tap-highlight-color: transparent; }
  a,button { transition: transform .2s ease, opacity .2s ease; }
  a:focus-visible,button:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 4px; }
@@ -44,8 +51,8 @@
  .field { @apply w-full rounded-xl border border-input bg-background p-3 text-base outline-none focus:border-accent focus:ring-1 focus:ring-accent; min-height: 48px; }
  .field[aria-invalid='true'] { border-color: hsl(var(--destructive)); }
  .icon-tile { @apply flex h-12 w-12 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 text-accent; }
- .reveal { transition: opacity .3s ease, transform .3s ease; }
- .reveal-pending { opacity: 0; transform: translateY(20px); }
+ .reveal { transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+ .reveal-pending { opacity: 0; transform: translateY(26px) scale(.985); }
  .portal-button { @apply secondary-button; position: relative; border-color: hsl(var(--primary) / .55); background: hsl(var(--primary) / .06); box-shadow: inset 0 0 15px hsl(var(--primary) / .08); }
  .portal-button::after { content: ''; position: absolute; top: -1px; inset-inline-start: 12%; width: 40%; height: 1px; background: linear-gradient(90deg, transparent, hsl(var(--accent)), transparent); opacity: .6; transition: transform .25s, opacity .25s; }
  .portal-button:hover { box-shadow: 0 0 25px hsl(var(--primary) / .2); }
@@ -87,5 +94,38 @@ html[dir='rtl'] .hero-glow { background: radial-gradient(ellipse at 25% 45%, hsl
 html[dir='rtl'] .portal-button:hover::after { transform: translateX(-70%); }
 html[lang='ar'] .hero-title { line-height: 1.4; letter-spacing: normal; }
 html[lang='ar'] .section-title,html[lang='ar'] .page-title { line-height: 1.6; letter-spacing: normal; }
+
+/* ---------------------------------------------------------------------------
+   Teqnify motion & card system
+   Shared blur-in text, drifting orbs, tilt/spotlight cards and shine buttons.
+   ------------------------------------------------------------------------- */
+.fx-blur-word { display: inline-block; opacity: 0; filter: blur(14px); transform: translateY(18px); animation: fx-blur-in .9s cubic-bezier(.2,.7,.2,1) forwards; }
+.fx-blur-pending { display: inline-block; opacity: 0; filter: blur(14px); transform: translateY(18px); }
+@keyframes fx-blur-in { to { opacity: 1; filter: blur(0); transform: none; } }
+
+.fx-gradient-text { background: linear-gradient(96deg, hsl(var(--foreground)) 12%, hsl(var(--accent)) 48%, hsl(var(--primary)) 92%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+.fx-orb { position: absolute; border-radius: 9999px; filter: blur(64px); opacity: .4; pointer-events: none; will-change: transform; animation: fx-float 16s ease-in-out infinite; }
+.fx-orb--slow { animation-duration: 22s; animation-delay: -6s; }
+.fx-orb--delay { animation-delay: -11s; }
+@keyframes fx-float { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(0,-28px,0) scale(1.07); } }
+
+.fx-card { position: relative; isolation: isolate; transform-style: preserve-3d; transition: opacity .7s ease, transform .25s ease, border-color .25s ease, box-shadow .25s ease; will-change: transform; }
+.fx-card::after { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: radial-gradient(340px circle at var(--mx,50%) var(--my,50%), hsl(var(--primary) / .22), transparent 65%); opacity: 0; transition: opacity .3s ease; pointer-events: none; }
+.fx-card:hover { border-color: hsl(var(--primary) / .5); box-shadow: 0 26px 60px -24px hsl(var(--primary) / .45); }
+.fx-card:hover::after { opacity: 1; }
+.fx-card--static:hover { border-color: hsl(var(--border)); box-shadow: none; }
+.fx-card--static:hover::after { opacity: 0; }
+
+.fx-shine { position: relative; overflow: hidden; }
+.fx-shine::before { content: ''; position: absolute; top: 0; left: -120%; width: 60%; height: 100%; background: linear-gradient(100deg, transparent, hsl(var(--foreground) / .32), transparent); transform: skewX(-18deg); transition: left .6s ease; }
+.fx-shine:hover::before { left: 140%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-blur-word, .fx-blur-pending { opacity: 1; filter: none; transform: none; animation: none !important; }
+  .fx-card, .fx-card::after, .fx-shine::before { transition: none !important; }
+  .fx-orb { animation: none !important; }
+}
+
 @media (max-width: 639px) { .orb-tag { max-width: 58%; } .orb-tag-code { inset-inline-start: 0; top: 16%; } .orb-tag-ai { top: 53%; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *,*::before,*::after { animation: none!important; transition: none!important; } .reveal-pending { opacity: 1; transform: none; } .orb-art { transform: none!important; } }

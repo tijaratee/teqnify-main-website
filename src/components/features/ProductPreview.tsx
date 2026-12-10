@@ -1,6 +1,7 @@
 import { BarChart3, Activity, Truck, GraduationCap, Check, ArrowUpRight } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useTilt } from '@/components/features/Motion';
 import { useLanguage } from '@/hooks/useLanguage';
 interface Props { name: string; category: string; icon: LucideIcon; yearly: boolean }
 export const PRODUCTS = [
@@ -12,7 +13,8 @@ export const PRODUCTS = [
 
 export default function ProductPreview({ name, category, icon: Icon, yearly }: Props) {
   const { t } = useLanguage();
-  return <article className="glass product-card h-full overflow-hidden">
+  const tilt = useTilt(4, 6);
+  return <article {...tilt} className="glass product-card fx-card h-full overflow-hidden">
     <div className="product-art px-5 pt-6"><div className="rounded-t-xl border border-border bg-background p-4">
       <div className="mb-4 flex items-center gap-2 border-b border-border pb-3"><Icon size={17} className="shrink-0 text-accent" /><span className="text-xs font-medium">{t(name)}</span></div>
       <p className="mb-3 text-[10px] uppercase tracking-wider text-muted-foreground">{t('PLATFORM PREVIEW')}</p>

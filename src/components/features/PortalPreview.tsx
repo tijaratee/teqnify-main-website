@@ -1,10 +1,12 @@
 import { FolderKanban, MessageSquare, Receipt, LayoutDashboard } from 'lucide-react';
+import { useTilt } from '@/components/features/Motion';
 import { useLanguage } from '@/hooks/useLanguage';
 
 export default function PortalPreview() {
   const { t, number } = useLanguage();
+  const tilt = useTilt(3, 5);
   const items = [{ icon: LayoutDashboard, text: 'Overview' }, { icon: FolderKanban, text: 'Projects' }, { icon: MessageSquare, text: 'Messages' }, { icon: Receipt, text: 'Invoices' }];
-  return <div className="glass portal-preview relative overflow-hidden !border-primary/30 p-5 sm:p-7">
+  return <div {...tilt} className="glass portal-preview fx-card relative overflow-hidden !border-primary/30 p-5 sm:p-7">
     <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
       <span className="font-display text-lg font-semibold"><bdi>teqnify</bdi><span className="text-accent"> / {t('workspace')}</span></span>
       <span className="rounded-full border border-border px-2 py-1 text-[10px] text-muted-foreground">{t('ILLUSTRATIVE PREVIEW')}</span>
